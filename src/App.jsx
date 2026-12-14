@@ -12,7 +12,6 @@ function App() {
 
   const [filter, setFilter] = useState("semua");
 
-  // Tambah tugas
   const addTodo = (text) => {
     const newTodo = {
       id: Date.now(),
@@ -23,12 +22,10 @@ function App() {
     setTodos((prev) => [...prev, newTodo]);
   };
 
-  // Hapus tugas
   const deleteTodo = (id) => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 
-  // Mengubah status tugas
   const toggleTodo = (id) => {
     setTodos((prev) =>
       prev.map((todo) =>
@@ -37,10 +34,8 @@ function App() {
     );
   };
 
-  // Menghitung tugas selesai
   const doneCount = todos.filter((todo) => todo.done).length;
 
-  // Filter daftar tugas
   const filteredTodos = todos.filter((todo) => {
     if (filter === "aktif") return !todo.done;
     if (filter === "selesai") return todo.done;
